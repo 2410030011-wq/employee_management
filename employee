@@ -1,0 +1,35 @@
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+
+public class App {
+
+    public static void main(String[] args) {
+
+        // Create Student object
+        Student st = new Student();
+        st.setId(1);
+        st.setName("CSE");
+
+        // Create SessionFactory
+        SessionFactory factory = new Configuration()
+                .configure()   // loads hibernate.cfg.xml
+                .addAnnotatedClass(Student.class)
+                .buildSessionFactory();
+
+        // Open session
+        Session session = factory.openSession();
+        Transaction tx = session.beginTransaction();
+
+        // Save object
+        session.persist(st);
+
+        // Commit transaction
+        tx.commit();
+
+        // Close resources
+        session.close();
+        factory.close();
+}
+}
